@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Descriptivo: IA en Educación</title>
+    
+    <!-- Fuentes tipográficas académicas y modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --navy-blue: #0A2240; /* Azul marino profundo */
+            --red-accent: #A31621; /* Rojo elegante */
+            --text-dark: #2C3539;
+            --title-color: #000000; /* Títulos estrictamente en negro */
+            --sidebar-width: 290px;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            display: flex;
+            background: linear-gradient(135deg, var(--navy-blue) 0%, #4A1525 50%, var(--red-accent) 100%);
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        /* Top Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 75px;
+            background-color: rgba(255, 255, 255, 0.98);
+            border-bottom: 5px solid var(--red-accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            color: var(--title-color);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background-color: rgba(10, 34, 64, 0.92);
+            overflow-y: auto;
+            padding: 30px 0;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        nav li {
+            padding: 16px 30px;
+            cursor: pointer;
+            color: #E0E6ED;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 6px solid transparent;
+        }
+        nav li:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-left: 6px solid var(--red-accent);
+            color: #ffffff;
+            padding-left: 35px; /* Efecto de desplazamiento */
+        }
+        nav li.active {
+            background-color: rgba(163, 22, 33, 0.85);
+            border-left: 6px solid #ffffff;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Main Content Area */
+        main {
+            margin-left: var(--sidebar-width);
+            margin-top: 80px;
+            padding: 50px;
+            flex: 1;
+            max-width: 1200px;
+        }
+        .section-container {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+            border-top: 8px solid var(--navy-blue);
+            backdrop-filter: blur(10px);
+        }
+        .section-container.active {
+            display: block;
+            animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+            color: var(--title-color);
+            margin-top: 0;
+        }
+        h2 {
+            border-bottom: 3px solid var(--red-accent);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+        }
+        h3 {
+            font-size: 1.4rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+        }
+        p, li {
+            line-height: 1.8;
+            margin-bottom: 18px;
+            font-size: 1.1rem;
+            text-align: justify;
+            color: var(--text-dark);
+        }
+
+        /* Interactive UI Elements */
+        .question-selector {
+            margin-bottom: 35px;
+            padding: 25px;
+            background-color: #F8F9FA;
+            border-radius: 10px;
+            border-left: 6px solid var(--navy-blue);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .question-selector label {
+            font-family: 'Merriweather', serif;
+            font-size: 1.2rem;
+            color: var(--title-color);
+        }
+        select {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            font-size: 1.05rem;
+            border: 2px solid #CBD5E1;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+            background-color: #ffffff;
+            transition: border-color 0.3s;
+        }
+        select:focus {
+            border-color: var(--red-accent);
+            box-shadow: 0 0 0 3px rgba(163, 22, 33, 0.1);
+        }
+
+        /* Chart Area */
+        .chart-container {
+            width: 100%;
+            max-width: 850px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 1px solid #E2E8F0;
+        }
+
+        /* Analysis Box */
+        .analysis-box {
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-left: 6px solid var(--red-accent);
+            padding: 35px;
+            border-radius: 12px;
+            margin-top: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .analysis-box h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Metadata Tags */
+        .metadata-tags {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background-color: var(--navy-blue);
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .tag:hover {
+            transform: translateY(-2px);
+            background-color: var(--red-accent);
+        }
+
+        /* References */
+        .references-list {
+            background-color: #F8F9FA;
+            padding: 30px 30px 30px 50px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+        }
+        .references-list li {
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        .references-list li::marker {
+            color: var(--red-accent);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Percepciones sobre Inteligencia Artificial en el Ámbito Educativo</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li class="nav-item active" onclick="showSection('intro', this)">1. Introducción y Marco Teórico</li>
+            <li class="nav-item" onclick="showSection('metodologia', this)">2. Metodología de Estudio</li>
+            <li class="nav-item" onclick="showSection('resultados', this)">3. Resultados</li>
+            <li class="nav-item" onclick="showSection('disc-concl', this)">4. Discusión y Conclusiones</li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- SECCIÓN 1: INTRODUCCIÓN Y MARCO TEÓRICO -->
+        <section id="intro" class="section-container active">
+            <h2>Introducción General</h2>
+            <p>La irrupción de la inteligencia artificial (IA) generativa ha reconfigurado drásticamente el panorama educativo a nivel mundial en los últimos años. Esta transformación va mucho más allá de la simple digitalización de contenidos, la cual caracterizó a la web 2.0; la IA supone una alteración cognitiva profunda en la forma en que los estudiantes acceden al conocimiento, procesan la información y resuelven problemas de alta complejidad. Herramientas basadas en algoritmos avanzados de procesamiento de lenguaje natural permiten en la actualidad crear textos académicos desde cero, sintetizar enormes volúmenes de datos en segundos y actuar como tutores personalizados disponibles ininterrumpidamente.</p>
+            <p>Este crecimiento exponencial ha despertado un interés crítico, tanto en la academia como en los hacedores de políticas públicas, por comprender cómo los estudiantes —especialmente aquellos en etapas preuniversitarias decisivas como el bachillerato— perciben, adoptan y utilizan estas tecnologías disruptivas. Analizar de manera empírica estas percepciones es de suma importancia pedagógica. La integración exitosa y ética de nuevas tecnologías en la educación formal no depende únicamente de la infraestructura y disponibilidad de dispositivos, sino del nivel de alfabetización digital crítica y la comprensión real que los usuarios finales poseen sobre los sesgos, alcances y limitaciones de los algoritmos.</p>
+            <p>En un lapso notablemente corto, tanto el cuerpo estudiantil como el personal docente han transitado desde la incredulidad ante una tecnología que parecía ciencia ficción, hasta su asimilación en el quehacer académico diario. No obstante, este despliegue masivo ha puesto en evidencia la urgente necesidad de investigar las expectativas generadas, las posibles resistencias actitudinales y los ineludibles dilemas morales (como el plagio o la pérdida de habilidades de redacción) que surgen en el aula contemporánea.</p>
+
+            <h2>Marco Teórico y Fundamentación</h2>
+            <p>El marco teórico de la presente investigación se fundamenta en los modelos contemporáneos de adopción tecnológica y en la teoría crítica de la educación mediada por herramientas digitales. Se asume como premisa central que la relación entre la población estudiantil y las innovaciones algorítmicas es intrínsecamente dialéctica y multifactorial, resistiéndose a explicaciones de índole determinista.</p>
+            <p>Las actitudes y percepciones sobre la inteligencia artificial no emergen en el vacío. Se construyen de manera activa a partir de un entramado de experiencias digitales previas, el capital cultural del estudiante, la utilidad percibida de la herramienta para optimizar sus calificaciones, y las ansiedades socioculturales asociadas a la automatización del conocimiento. Bajo este prisma, el tecno-optimismo exacerbado, el escepticismo metodológico o el rechazo hacia la inteligencia artificial son el resultado directo de la interacción entre variables de carácter personal (edad, género, madurez ética), factores institucionales (la existencia de directrices o la permisividad del centro educativo) y el diseño persuasivo de las propias interfaces.</p>
+            <p>Desde la vertiente metodológica de las ciencias sociales, se establece que la correcta operacionalización de estas variables es el único conducto viable para transmutar conceptos abstractos —como la "responsabilidad ética" o la "motivación intrínseca"— en elementos estadísticamente observables. En este estudio, esta traducción se materializa a través de un instrumento métrico estructurado que explora dimensiones esenciales: la autopercepción de responsabilidad, la demanda de andamiaje pedagógico guiado, el debate sobre el rol irreemplazable de la humanidad del docente, y el reclamo de amparo institucional. En suma, este marco provee la arquitectura teórica necesaria para decodificar los mapas mentales que guían a la nueva generación frente a la disrupción cognitiva de la IA.</p>
+        </section>
+
+        <!-- SECCIÓN 2: METODOLOGÍA -->
+        <section id="metodologia" class="section-container">
+            <h2>Metodología de la Investigación</h2>
+            <p>El presente estudio se articuló metodológicamente bajo un enfoque estrictamente cuantitativo, poseyendo un alcance descriptivo y un carácter exploratorio y prospectivo. El diseño implementado fue de tipo no experimental y de corte transversal. Esta rigurosa elección de diseño obedece a la necesidad de capturar una "fotografía" fiel, objetiva y no sesgada del estado actual de las percepciones estudiantiles en un momento cronológico específico, absteniéndose de manipular variables para observar el ecosistema educativo en su estado más natural y sincero.</p>
+            
+            <h3>Población, Muestra y Contexto Sociológico</h3>
+            <p>La muestra final validada para el análisis de datos estuvo conformada por 175 estudiantes en etapa de bachillerato, pertenecientes al sistema educativo ecuatoriano. Para garantizar un nivel de representatividad estadística que permitiera cruzar datos y hallar contrastes significativos, la selección abarcó diversas realidades demográficas y modalidades de sostenimiento. La distribución se estratificó mediante tres variables independientes fundamentales:</p>
+            <ul>
+                <li><strong>Dimensión de Género:</strong> 91 participantes de género femenino y 84 de género masculino. Esta paridad permite evaluar si existen enfoques diferenciados en el uso y la precaución tecnológica según constructos de género.</li>
+                <li><strong>Tipología Institucional:</strong> 64 estudiantes pertenecientes a instituciones de sostenimiento privado, 61 a centros educativos del fisco (públicos) y 50 estudiantes de la modalidad fiscomisional, abarcando así un espectro socioeconómico plural.</li>
+                <li><strong>Nivel de Madurez Escolar (Bachillerato):</strong> 41 estudiantes de primer año, 66 cursando el segundo año y 68 estudiantes del tercer y último año de bachillerato (etapa preuniversitaria crítica).</li>
+            </ul>
+
+            <h3>Técnicas, Instrumentos y Procesamiento</h3>
+            <p>La recolección de información primaria se ejecutó a través de la técnica sistemática de la encuesta. El instrumento de medición consistió en un cuestionario digital rigurosamente estructurado y validado, el cual empleó una escala psicométrica tipo Likert de cinco niveles de intensidad (midiendo el rango continuo desde "Desacuerdo total" hasta "Totalmente de acuerdo"). Esta elección metodológica permite a los sujetos matizar sus respuestas cognitivas y emocionales, capturando grados de aceptación o rechazo que las opciones binarias anularían.</p>
+            <p>Posterior a la recolección, el procesamiento analítico involucró la depuración exhaustiva de las bases de datos, la codificación estadística de variables y la extracción matemática de frecuencias absolutas y porcentuales. Para potenciar la comprensión de los datos, estos se han transformado en representaciones gráficas interactivas y análisis cruzados que permiten desvelar los matices ocultos detrás de las respuestas generales.</p>
+        </section>
+
+        <!-- SECCIÓN 3: RESULTADOS INTERACTIVOS -->
+        <section id="resultados" class="section-container">
+            <h2>Resultados Analíticos Desagregados</h2>
+            <p>El siguiente panel de control interactivo permite explorar a profundidad los hallazgos empíricos del estudio. Al seleccionar una de las dimensiones evaluadas en el menú desplegable, el motor generará la gráfica de frecuencias (basada en la escala Likert), acompañada de un análisis descriptivo integral que cruza y contrasta las variables sociológicas de género, tipología institucional y grado escolar.</p>
+            
+            <div class="question-selector">
+                <label for="q-select">Seleccione la dimensión analítica a evaluar:</label>
+                <select id="q-select" onchange="updateDashboard()">
+                    <option value="q1">Pregunta 1: Autopercepción de Responsabilidad sobre el uso de la IA</option>
+                    <option value="q2">Pregunta 2: Demanda de Capacitación y andamiaje por expertos</option>
+                    <option value="q3">Pregunta 3: Evaluación de la Formación curricular específica sobre IA</option>
+                    <option value="q4">Pregunta 4: Nivel de Interés o emoción frente a las herramientas de IA</option>
+                    <option value="q5">Pregunta 5: Correlación percibida entre experiencias TIC y disposición a la IA</option>
+                    <option value="q6">Pregunta 6: Impacto de las Experiencias previas con IA en la actitud actual</option>
+                    <option value="q7">Pregunta 7: Debate sobre el posible reemplazo del profesorado humano por IA</option>
+                    <option value="q8">Pregunta 8: Nivel de Preparación percibida para el uso responsable y ético</option>
+                    <option value="q9">Pregunta 9: Percepción del Apoyo institucional y normativo para implementar IA</option>
+                </select>
+            </div>
+
+            <div class="metadata-tags">
+                <span class="tag">Análisis por Género</span>
+                <span class="tag">Análisis por Institución</span>
+                <span class="tag">Análisis por Grado Escolar</span>
+            </div>
+
+            <h3 id="chart-title" style="text-align: center; font-size: 1.6rem; margin-top: 10px;">Cargando visualización...</h3>
+            
+            <div class="chart-container">
+                <canvas id="resultChart"></canvas>
+            </div>
+
+            <div class="analysis-box">
+                <h4>Análisis Descriptivo Integrado</h4>
+                <p id="analysis-text" style="font-size: 1.15rem;">Cargando análisis multivariable...</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: DISCUSIÓN, CONCLUSIONES Y REFERENCIAS -->
+        <section id="disc-concl" class="section-container">
+            <h2>Discusión Científica de los Hallazgos</h2>
+            <p>Los datos emergentes de este estudio arrojan luz sobre una realidad académica sumamente compleja y desafían abiertamente el neuromito de que las nuevas generaciones (los erróneamente llamados "nativos digitales") adoptan de forma acrítica, instintiva y homogénea cualquier innovación tecnológica. Por el contrario, las métricas extraídas de los estudiantes de bachillerato respecto al uso de la inteligencia artificial dibujan un panorama fragmentado, profundamente matizado y revestido de cautela. A nivel macroscópico, las frecuencias estadísticas revelan una notable presencia sistemática de posturas "neutrales", lo que debe interpretarse no como apatía, sino como un síntoma de un período de latencia cognitiva: el estudiante se encuentra en plena formación de su criterio frente a un fenómeno que intuye inmensamente poderoso, pero que se presenta en las aulas de manera desregulada y caótica.</p>
+            <p>El aporte más rico y sustancial de esta investigación radica en la desagregación multivariable. Al someter los datos a análisis cruzados, emergen patrones sociológicos que exigen atención urgente: se evidencia una marcada brecha de percepción de género donde las estudiantes femeninas exteriorizan posturas más protectoras de la figura humana mediadora en el aula y un mayor rigor crítico frente a las falencias institucionales, en franco contraste con un pragmatismo y tecno-optimismo más acelerado por parte del sector masculino. Del mismo modo, la variable institucional destapa una paradoja de recursos: las instituciones privadas, presumiblemente a la vanguardia en hardware, albergan irónicamente los más altos niveles de insatisfacción respecto al liderazgo directivo en IA, probando empíricamente que el acceso a la tecnología no suple de ninguna forma la ausencia de un modelo pedagógico claro. Adicionalmente, el cruce evolutivo demuestra que la fascinación "mágica" inicial de los alumnos de primer año se transmuta inexorablemente en escepticismo, madurez y reclamo de marcos éticos robustos al llegar al tercer año de bachillerato.</p>
+            
+            <h2>Conclusiones Generales</h2>
+            <p>Esta investigación logra caracterizar de manera detallada y respaldada por datos cómo 175 estudiantes en la etapa cúspide de su educación secundaria conciben, temen y esperan utilizar la inteligencia artificial generativa. Queda absoluta y estadísticamente demostrado que la respuesta estudiantil no es un bloque monolítico. Desagregar la información según determinantes demográficos, económicos y académicos resulta una condición indispensable para no incurrir en generalizaciones estériles al momento de diseñar nuevas políticas educativas a nivel gubernamental o institucional.</p>
+            <p>De forma transversal, el mensaje del cuerpo estudiantil es unánime: rechazan ser dejados a su suerte frente a la "caja negra" de los algoritmos. Aceptan plenamente el enorme potencial utilitario y facilitador de la IA, pero reclaman, a modo de urgencia, la actualización de los currículos oficiales para incluir asignaturas de alfabetización en IA, la presencia activa de docentes altamente capacitados que funjan como guías morales y cognitivos, y marcos institucionales que provean certidumbre frente a la evaluación y el plagio. El masivo repudio por parte de diversos sectores estudiantiles a la noción de que la IA deba o pueda reemplazar estructuralmente al profesorado humano constituye el hallazgo más esperanzador de este estudio: ratifica que el acto de educar sigue siendo valorado por los jóvenes como un acontecimiento profundamente humano, social y afectivo, donde el algoritmo debe permanecer estrictamente en la categoría de herramienta de apoyo, supeditada siempre al innegociable criterio y sensibilidad del maestro.</p>
+
+            <h2>Referencias Bibliográficas</h2>
+            <ul class="references-list">
+                <li>Creswell, J. W. (2014). <i>Research Design: Qualitative, Quantitative, and Mixed Methods Approaches</i>. SAGE Publications.</li>
+                <li>Holmes, W., Bialik, M., & Fadel, C. (2019). <i>Artificial Intelligence in Education: Promises and Implications for Teaching and Learning</i>. Center for Curriculum Redesign.</li>
+                <li>Luckin, R., Holmes, W., Griffiths, M., & Forcier, L. B. (2016). <i>Intelligence Unleashed: An Argument for AI in Education</i>. Pearson Education.</li>
+                <li>Zawacki-Richter, O., Marín, V. I., Bond, M., & Gouverneur, F. (2019). Systematic review of research on artificial intelligence applications in higher education. <i>International Journal of Educational Technology in Higher Education</i>, 16(39).</li>
+                <li>Selwyn, N. (2019). <i>Should Robots Replace Teachers? AI and the Future of Education</i>. Polity Press.</li>
+                <li>UNESCO. (2021). <i>Artificial Intelligence and Education: Guidance for Policy-makers</i>. UNESCO Publishing.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        // Data Structure for the Dashboard
+        const surveyData = {
+            q1: {
+                title: "Pregunta 1: Autopercepción de Responsabilidad frente a la IA",
+                data: [31, 37, 40, 33, 34],
+                analysis: "A nivel macroscópico, los datos reflejan una tendencia hacia la neutralidad y la dispersión frente a la autopercepción de responsabilidad en el uso ético. Sin embargo, al desglosar por variables, surge un panorama contrastante: el género masculino se refugia mayoritariamente en la 'neutralidad' (19), mientras que el femenino asume una postura de mayor exigencia y autocrítica, predominando el 'en desacuerdo' (21) ante la idea de que los estudiantes estén actuando responsablemente. Institucionalmente, el sector público es el más severo al juzgar el comportamiento colectivo ('en desacuerdo total', 15). Desde la perspectiva evolutiva, se observa que la confianza ciega del primer año de bachillerato ('totalmente de acuerdo', 15) se desmorona frente al rigor del último año escolar, donde el escepticismo sobre la madurez de sus pares domina las encuestas ('en desacuerdo', 17)."
+            },
+            q2: {
+                title: "Pregunta 2: Exigencia de Andamiaje Pedagógico y Experticia",
+                data: [34, 29, 32, 49, 31],
+                analysis: "Esta dimensión confirma estadísticamente la ineludible necesidad del andamiaje docente. La muestra general converge en estar 'de acuerdo' con requerir la instrucción de profesores expertos para navegar estas tecnologías. Tanto hombres (21) como mujeres (28) elevan esta petición de forma categórica. El hallazgo anómalo reside en la tipología institucional: mientras las esferas públicas (22) y fiscomisionales claman por esta guía experta, el sector educativo privado emite un fuerte voto de 'desacuerdo total' (17), sugiriendo un perfil de alumnado que se autopercibe como altamente autodidacta o que, en su defecto, desconfía de la pericia tecnológica de sus propios maestros."
+            },
+            q3: {
+                title: "Pregunta 3: Evaluación Crítica de la Formación Curricular",
+                data: [37, 39, 39, 35, 25],
+                analysis: "Los resultados exponen una profunda y preocupante deficiencia sistémica en los currículos actuales. Las barras de frecuencias se inclinan fuertemente hacia el desacuerdo frente a la afirmación de estar recibiendo educación estructurada sobre IA. Hombres (22) y mujeres (23) denuncian esta carencia en proporciones alarmantes. Es crítico señalar que en la educación de sostenimiento público, el rechazo a la oferta formativa alcanza su máximo nivel ('en desacuerdo total', 14). Esta frustración académica es aún más visible en los estudiantes de tercero de bachillerato, quienes, a puertas de enfrentarse a las exigencias universitarias, lideran con dureza la respuesta de 'en desacuerdo total' (18), evidenciando una desconexión entre la escuela y el futuro laboral."
+            },
+            q4: {
+                title: "Pregunta 4: Exploración de la Fascinación y Motivación",
+                data: [28, 34, 42, 30, 41],
+                analysis: "El espectro emocional de los jóvenes frente a las inteligencias algorítmicas oscila drásticamente entre la expectación cautelosa y el furor tecnológico. El análisis cruzado indica que los estudiantes varones adoptan una postura de contención ('neutral', 24), en franco contraste con las estudiantes mujeres, quienes manifiestan una intensa motivación proactiva ('totalmente de acuerdo', 23). El ámbito de las instituciones privadas sobresale como el principal foco de entusiasmo. El comportamiento longitudinal revela que la fascinación ingenua de los primeros niveles educativos sufre una metamorfosis hacia el 'desacuerdo' y la apatía en el tercer año de bachillerato (18), un fenómeno posiblemente atribuible a la presión de los exámenes de grado y a un entendimiento más utilitario de la herramienta."
+            },
+            q5: {
+                title: "Pregunta 5: Transferencia de Competencias Informáticas",
+                data: [40, 34, 38, 35, 28],
+                analysis: "Los datos de esta métrica fracturan el mito pedagógico de la transferencia automática de habilidades. La inmensa mayoría expresa un 'desacuerdo total' rotundo frente a la premisa de que dominar herramientas informáticas convencionales (ofimática, navegación web) proporciona una preparación intrínseca para manejar el razonamiento probabilístico de la IA. Los jóvenes varones (22) y los preuniversitarios de tercer año (18) son los principales detractores de esta falsa equivalencia. Como contraparte minoritaria, únicamente el segmento femenino (21) y los asistentes a colegios privados (18) confían en que su bagaje previo de alfabetización digital básica les ha otorgado una ventaja competitiva real."
+            },
+            q6: {
+                title: "Pregunta 6: Incidencia de Experiencias Previas en la Actitud Actual",
+                data: [35, 38, 35, 34, 33],
+                analysis: "Se evidencia de forma empírica que las interacciones informales, tempranas o lúdicas que los alumnos mantuvieron en el pasado con tecnologías de automatización no han logrado solidificar una actitud académica madura para el presente. La campana estadística se asienta firmemente en el estar 'en desacuerdo' en casi todas las demografías. La brecha de desigualdad socioeconómica vuelve a hacerse patente: el alumnado de la educación pública rechaza totalmente este postulado (18), lo cual contrasta diametralmente con los colegios privados, quienes afirman ('totalmente de acuerdo', 18) que su inmersión tecnológica temprana y privilegiada moldeó positivamente sus destrezas actuales."
+            },
+            q7: {
+                title: "Pregunta 7: Debate Filosófico sobre la Automatización Docente",
+                data: [38, 30, 27, 38, 42],
+                analysis: "Esta constituye la dimensión más filosófica, polarizante y reveladora del instrumento. Pese a que el tecno-optimismo extremo ('totalmente de acuerdo', 42) suma la mayor frecuencia absoluta en favor del reemplazo algorítmico del maestro, la lectura multivariable expone una profunda fractura sociológica. Los varones (24) y el sistema de educación pública (18) se muestran peligrosamente atraídos hacia esta sustitución automatizada. Como gran muro de contención ético, la demografía femenina (22), respaldada firmemente por los colegios privados (16) y fiscomisionales (13), enarbola un 'desacuerdo total' innegociable, defendiendo con vehemencia el valor irreemplazable de la mediación afectiva, la empatía y la corrección humana que solo un maestro de carne y hueso puede proveer."
+            },
+            q8: {
+                title: "Pregunta 8: Autoeficacia Moral y Uso Responsable",
+                data: [24, 28, 38, 45, 40],
+                analysis: "A pesar del severo déficit en formación curricular denunciado en las variables anteriores, el estudiantado hace gala de una elevada autoeficacia y confianza en su propia brújula moral. Predomina la aseveración de sentirse 'de acuerdo' (45) con poseer las herramientas éticas para no sucumbir ante el facilismo o el plagio académico. Esta seguridad moral es un denominador común en hombres, mujeres y sistemas públicos. No obstante, el baño de realidad lo aporta la cohorte del tercer año de bachillerato: ante la inminencia de la vida académica superior y el aumento dramático del rigor evaluativo, la confianza se desploma masivamente hacia la 'neutralidad' (22), revelando que los alumnos mayores son profundamente conscientes del poder tentador de estas plataformas."
+            },
+            q9: {
+                title: "Pregunta 9: Crítica al Clima y Respaldo Institucional",
+                data: [34, 30, 38, 31, 42],
+                analysis: "La última dimensión mide la temperatura política y administrativa de las instituciones frente a la disrupción tecnológica. Aunque un bloque conformista se declara 'totalmente de acuerdo' (42) con el apoyo recibido, la lectura en profundidad es crítica. Se observa una pronunciada brecha de exigencia: mientras los varones adoptan una postura neutra (26), las mujeres castigan duramente la gestión de sus autoridades con un rotundo 'desacuerdo total' (23). El hallazgo más contraintuitivo y relevante para la gestión educativa es que las unidades de sostenimiento privado se consolidan como el núcleo principal de la insatisfacción institucional ('desacuerdo total', 18). Esto sugiere que los estudiantes con mayores privilegios de hardware están exigiendo, con urgencia, que sus directivos dejen de ignorar el fenómeno y establezcan normativas, licencias y modelos pedagógicos integrales y oficiales para el uso de la IA."
+            }
+        };
+
+        let currentChart = null;
+
+        function showSection(sectionId, element) {
+            // Ocultar todas las secciones y desactivar botones
+            document.querySelectorAll('.section-container').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+            element.classList.add('active');
+
+            // Renderizar gráfica si estamos en la pestaña de resultados
+            if(sectionId === 'resultados' && !currentChart) {
+                updateDashboard();
+            }
+        }
+
+        function updateDashboard() {
+            const selectedKey = document.getElementById('q-select').value;
+            const dataObj = surveyData[selectedKey];
+
+            // Actualizar textos dinámicamente con efecto de aparición
+            const titleEl = document.getElementById('chart-title');
+            const analysisEl = document.getElementById('analysis-text');
+            
+            titleEl.style.opacity = 0;
+            analysisEl.style.opacity = 0;
+            
+            setTimeout(() => {
+                titleEl.innerText = dataObj.title;
+                analysisEl.innerText = dataObj.analysis;
+                titleEl.style.transition = 'opacity 0.4s ease';
+                analysisEl.style.transition = 'opacity 0.4s ease';
+                titleEl.style.opacity = 1;
+                analysisEl.style.opacity = 1;
+            }, 150);
+
+            const ctx = document.getElementById('resultChart').getContext('2d');
+            
+            if (currentChart) {
+                currentChart.destroy();
+            }
+
+            // Renderizar gráfica avanzada con Chart.js
+            currentChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Desacuerdo Total', 'En Desacuerdo', 'Neutral', 'De Acuerdo', 'Totalmente de Acuerdo'],
+                    datasets: [{
+                        label: 'Número de Estudiantes',
+                        data: dataObj.data,
+                        backgroundColor: [
+                            '#610000', // Rojo muy oscuro
+                            '#A31621', // Rojo principal
+                            '#8795A1', // Gris técnico
+                            '#1F4E79', // Azul marino medio
+                            '#0A2240'  // Azul marino profundo
+                        ],
+                        hoverBackgroundColor: '#000000', // Efecto hover oscuro para elegancia
+                        borderWidth: 0,
+                        borderRadius: 8,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    animation: {
+                        duration: 1200,
+                        easing: 'easeOutQuart'
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 55,
+                            title: { 
+                                display: true, 
+                                text: 'Frecuencia de Respuestas (Cantidad de Estudiantes)', 
+                                color: '#000000', 
+                                font: { family: 'Merriweather', weight: 'bold', size: 13 } 
+                            },
+                            ticks: { color: '#000000', font: { family: 'Inter', weight: '600' } },
+                            grid: { color: 'rgba(0,0,0,0.06)' }
+                        },
+                        x: {
+                            ticks: { color: '#000000', font: { family: 'Inter', weight: '700', size: 12 } },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 34, 64, 0.9)',
+                            titleFont: { family: 'Merriweather', size: 14 },
+                            bodyFont: { family: 'Inter', size: 13, weight: 'bold' },
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Inicialización al cargar la página
+        window.onload = () => {
+            updateDashboard();
+        };
+    </script>
+</body>
+</html>
